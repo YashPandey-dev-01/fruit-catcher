@@ -1,0 +1,26 @@
+const screen = {
+  width: 1000,
+  height: 1000,
+  FPS: 60,
+  title: "Fruit Catcher",
+};
+
+const basket = {
+  x: 400,
+  y: 800,
+  width: 200,
+  height: 200,
+  speed: 5,
+  color: { r: 200, g: 200, b: 100, a: 255 }
+};
+
+const fruits = {
+  width: 40,
+  height: 40,
+};
+
+module.exports = {
+  screen,
+  basket,
+  fruits,
+};

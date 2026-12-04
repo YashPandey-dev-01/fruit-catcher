@@ -1,10 +1,11 @@
 const r = require("raylib");
 const c = require("./config.js");
+const Basket = require("./basket.js");
 
 const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(c.screen.width, c.screen.height, c.scree.title);
-  r.SetTargetFPS(c.screen.fps);
+  r.InitWindow(c.screen.width, c.screen.height, c.screen.title);
+  r.SetTargetFPS(c.screen.FPS);
 }
 
 const tearDown = function () {
@@ -13,8 +14,9 @@ const tearDown = function () {
 
 const initializeGame = function () {
   const game = { isOver: false };
+  const basket = Basket.create(c.basket);
 
-  return { game };
+  return { game, basket };
 }
 
 const update = function (world) {
@@ -27,11 +29,13 @@ const update = function (world) {
 
     return;
   }
+
+  world.basket = Basket.update(world.basket);
 }
 
 const draw = function (world) {
   r.BeginDrawing();
-  r.ClearBackground(c.colorPalette.background);
+  r.ClearBackground(r.WHITE);
 
   if (world.game.isOver) {
     // drawGameOver(world.game);
@@ -39,6 +43,7 @@ const draw = function (world) {
     return;
   }
 
+  Basket.draw(world.basket);
   r.EndDrawing();
 }
 
