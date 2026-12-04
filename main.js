@@ -19,7 +19,10 @@ const initializeGame = function () {
   const basket = BASKET.create(c.basket);
   const fruits = FRUITS.create(c.fruits);
 
-  return { game, basket, fruits };
+  const backgroundTexture = r.LoadTexture("images/background.png");
+  const basketTexture = r.LoadTexture("images/basket.png");
+
+  return { game, basket, fruits, backgroundTexture, basketTexture };
 }
 
 const isInRange = (point1, point2, dim1, dim2) => {
@@ -52,11 +55,10 @@ const gameLogics = function (game, basket, fruits) {
     game.lifes--;
   }
 
-  console.log(game.lifes);
   //game over logic
-  if (game.lifes <= 0) {
-    game.isOver = true;
-  }
+  // if (game.lifes <= 0) {
+  //   game.isOver = true;
+  // }
 }
 
 const update = function (world) {
@@ -74,6 +76,14 @@ const update = function (world) {
   world.fruits = FRUITS.update(world.fruits, c.fruits);
 }
 
+const drawBackground = (texture) => {
+  const source = { x: 0, y: 0, width: texture.width, height: texture.height };
+  const destination = { x: 0, y: 0, width: c.screen.width, height: c.screen.height };
+  const origin = { x: 0, y: 0 };
+
+  r.DrawTexturePro(texture, source, destination, origin, 0, r.WHITE);
+}
+
 const draw = function (world) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
@@ -84,8 +94,9 @@ const draw = function (world) {
     return;
   }
 
+  drawBackground(world.backgroundTexture);
   FRUITS.draw(world.fruits);
-  BASKET.draw(world.basket);
+  BASKET.draw(world.basket, world.basketTexture);
 
   r.EndDrawing();
 }

@@ -26,10 +26,12 @@ const update = (basket) => {
   return basket;
 }
 
-const draw = (basket) => {
-  const { x, y, width, height, color } = basket
+const draw = (basket, texture) => {
+  const source = { x: 40, y: 40, width: texture.width - 70, height: texture.height - 70 };
+  const destination = { x: basket.x, y: basket.y, width: basket.width, height: basket.height };
+  const origin = { x: 0, y: 0 };
 
-  r.DrawRectangle(x, y, width, height, color);
+  r.DrawTexturePro(texture, source, destination, origin, 0, r.WHITE);
 }
 
 module.exports = {
