@@ -1,15 +1,9 @@
 const r = require("raylib");
-const { basket } = require("./config");
 
 const create = (basketConfig) => {
-  return {
-    x: basketConfig.x,
-    y: basketConfig.y,
-    width: basketConfig.width,
-    height: basketConfig.height,
-    speed: basketConfig.speed,
-    color: basketConfig.color
-  }
+  const { x, y, width, height, speed, color } = basketConfig;
+
+  return { x, y, width, height, speed, color }
 }
 
 const isBasketInsideLeftEdge = (basketX) => {
@@ -35,8 +29,9 @@ const update = (basket) => {
 }
 
 const draw = (basket) => {
+  const { x, y, width, height, color } = basket
 
-  r.DrawRectangle(basket.x, basket.y, basket.width, basket.height, basket.color);
+  r.DrawRectangle(x, y, width, height, color);
 }
 
 module.exports = {

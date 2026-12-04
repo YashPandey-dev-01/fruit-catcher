@@ -3,9 +3,10 @@ const c = require("./config.js");
 const Basket = require("./basket.js");
 
 const setup = function () {
+  const { width, height, title, FPS } = c.screen
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(c.screen.width, c.screen.height, c.screen.title);
-  r.SetTargetFPS(c.screen.FPS);
+  r.InitWindow(width, height, title);
+  r.SetTargetFPS(FPS);
 }
 
 const tearDown = function () {
