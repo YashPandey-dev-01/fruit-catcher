@@ -22,8 +22,16 @@ const initializeGame = function () {
   return { game, basket, fruits };
 }
 
+const gameLogics = function (basket, fruits) {
+  for (const fruit of fruits) {
+    if ((fruit.x >= basket.x && fruit.x + fruit.width <= basket.x + basket.width) && (fruit.y >= basket.y && fruit.y + fruit.height <= basket.y + basket.height)) {
+      console.log("hi");
+    }
+  }
+}
+
 const update = function (world) {
-  // isGameOver(world);
+  gameLogics(world.basket, world.fruits);
 
   if (world.game.isOver) {
     if (r.IsKeyPressed(r.KEY_R)) {
@@ -47,8 +55,8 @@ const draw = function (world) {
     return;
   }
 
-  BASKET.draw(world.basket);
   FRUITS.draw(world.fruits);
+  BASKET.draw(world.basket);
 
   r.EndDrawing();
 }

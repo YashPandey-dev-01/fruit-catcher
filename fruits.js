@@ -49,7 +49,6 @@ const update = (fruits, fruitsConfig) => {
     fruits.shift();
   }
 
-  console.log(fruits.length);
   return fruits;
 }
 
