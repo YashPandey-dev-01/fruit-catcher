@@ -9,7 +9,7 @@ const append = (fruits, fruitsConfig, textures) => {
     const x = r.GetRandomValue(0, screenWidth - width);
 
     const yOfPrevFruit = fruits.at(-1).y;
-    const yOffset = r.GetRandomValue(400, 100);
+    const yOffset = r.GetRandomValue(400, 250);
     const y = yOfPrevFruit - yOffset;
 
     const textureIndex = r.GetRandomValue(0, textures.length - 1);

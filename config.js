@@ -10,7 +10,7 @@ const basket = {
   y: 780,
   width: 200,
   height: 170,
-  speed: 10,
+  speed: 15,
   color: { r: 200, g: 200, b: 100, a: 255 }
 };
 
