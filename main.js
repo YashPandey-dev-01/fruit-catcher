@@ -15,23 +15,34 @@ const tearDown = function () {
 }
 
 const initializeGame = function () {
-  const game = { isOver: false };
+  const game = { isOver: false, score: 0 };
   const basket = BASKET.create(c.basket);
   const fruits = FRUITS.create(c.fruits);
 
   return { game, basket, fruits };
 }
 
-const gameLogics = function (basket, fruits) {
+const isInRange = (point1, point2, dim1, dim2) => {
+  return point1 >= point2 && point1 + dim1 <= point2 + dim2
+}
+
+const isFruitInsideBasket = (basket, fruit) => {
+  return isInRange(fruit.x, basket.x, fruit.width, basket.width) &&
+    isInRange(fruit.y, basket.y, fruit.height, basket.height)
+}
+
+const gameLogics = function (game, basket, fruits) {
   for (const fruit of fruits) {
-    if ((fruit.x >= basket.x && fruit.x + fruit.width <= basket.x + basket.width) && (fruit.y >= basket.y && fruit.y + fruit.height <= basket.y + basket.height)) {
-      console.log("hi");
+    if ((!fruit.isPicked) && isFruitInsideBasket(basket, fruit)) {
+      fruit.isPicked = true;
+      game.score++;
     }
   }
+  console.log(game.score);
 }
 
 const update = function (world) {
-  gameLogics(world.basket, world.fruits);
+  gameLogics(world.game, world.basket, world.fruits);
 
   if (world.game.isOver) {
     if (r.IsKeyPressed(r.KEY_R)) {
