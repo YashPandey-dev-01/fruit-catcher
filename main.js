@@ -15,7 +15,7 @@ const tearDown = function () {
 }
 
 const initializeGame = function () {
-  const game = { isOver: false, score: 0 };
+  const game = { isOver: false, score: 0, lifes: 3 };
   const basket = BASKET.create(c.basket);
   const fruits = FRUITS.create(c.fruits);
 
@@ -31,14 +31,32 @@ const isFruitInsideBasket = (basket, fruit) => {
     isInRange(fruit.y, basket.y, fruit.height, basket.height)
 }
 
+const removeFruit = (fruits, idx) => {
+  fruits.splice(idx, 1);
+  return fruits;
+}
+
 const gameLogics = function (game, basket, fruits) {
-  for (const fruit of fruits) {
-    if ((!fruit.isPicked) && isFruitInsideBasket(basket, fruit)) {
-      fruit.isPicked = true;
+  const screenHeight = r.GetScreenHeight();
+
+  for (let idx = 0; idx < fruits.length; idx++) {
+    if (isFruitInsideBasket(basket, fruits[idx])) {
+      fruits[idx].isPicked = true;
       game.score++;
+      fruits = removeFruit(fruits, idx)
     }
   }
-  console.log(game.score);
+
+  if (fruits[0].y >= screenHeight) {
+    fruits.shift();
+    game.lifes--;
+  }
+
+  console.log(game.lifes);
+  //game over logic
+  if (game.lifes <= 0) {
+    game.isOver = true;
+  }
 }
 
 const update = function (world) {
