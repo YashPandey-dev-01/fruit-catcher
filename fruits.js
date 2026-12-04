@@ -35,6 +35,8 @@ const draw = (fruits) => {
 }
 
 const update = (fruits, fruitsConfig) => {
+  const screenHeight = r.GetScreenHeight();
+
   for (const fruit of fruits) {
     fruit.y += fruit.speed;
   }
@@ -43,6 +45,11 @@ const update = (fruits, fruitsConfig) => {
     fruits = append(fruits, fruitsConfig);
   }
 
+  if (fruits[0].y >= screenHeight) {
+    fruits.shift();
+  }
+
+  console.log(fruits.length);
   return fruits;
 }
 
