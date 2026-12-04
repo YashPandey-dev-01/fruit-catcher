@@ -43,10 +43,16 @@ const update = function (game, basket, fruits) {
   return game;
 };
 
+const drawGameState = () => {
+  r.DrawText("GAMEOVER", 200, 400, 100, r.RED);
+  r.DrawText("PRESS R TO RESTART", 240, 550, 40, r.BLACK);
+  r.DrawText("PRESS Q TO QUIT", 270, 600, 40, r.BLACK);
+}
+
 const draw = (game) => {
-  r.DrawText(`${game.lifes}`, 100, 50, 40, r.BLACK);
-  r.DrawText(`${game.score}`, 800, 50, 40, r.BLACK);
-  if (game.isOver) r.DrawText("GAMEOVER", 200, 400, 100, r.RED);
+  r.DrawText(`LIFE :${game.lifes}`, 800, 10, 50, r.YELLOW);
+  r.DrawText(`SCORE :${game.score}`, 30, 10, 50, r.YELLOW);
+  if (game.isOver) drawGameState()
 };
 
 module.exports = {
