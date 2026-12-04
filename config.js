@@ -1,5 +1,5 @@
 const screen = {
-  width: 1000,
+  width: 1020,
   height: 1000,
   FPS: 60,
   title: "Fruit Catcher",
@@ -7,10 +7,10 @@ const screen = {
 
 const basket = {
   x: 400,
-  y: 900,
+  y: 780,
   width: 200,
-  height: 100,
-  speed: 5,
+  height: 170,
+  speed: 10,
   color: { r: 200, g: 200, b: 100, a: 255 }
 };
 

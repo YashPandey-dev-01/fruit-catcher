@@ -11,7 +11,7 @@ const isInRange = (point1, point2, dim1, dim2) => {
 const isFruitInsideBasket = (basket, fruit) => {
   return (
     isInRange(fruit.x, basket.x, fruit.width, basket.width) &&
-    isInRange(fruit.y, basket.y, fruit.height, basket.height)
+    isInRange(fruit.y, basket.y, fruit.height, basket.height - 120)
   );
 };
 
@@ -20,14 +20,15 @@ const removeFruit = (fruits, idx) => {
   return fruits;
 };
 
-const update = function (game, basket, fruits) {
+const update = function (game, basket, fruits, catchSound) {
   const screenHeight = r.GetScreenHeight();
 
   for (let idx = 0; idx < fruits.length; idx++) {
     if (isFruitInsideBasket(basket, fruits[idx])) {
+      r.PlaySound(catchSound);
       fruits[idx].isPicked = true;
-      game.score++;
       fruits = removeFruit(fruits, idx);
+      game.score++;
     }
   }
 
@@ -44,14 +45,14 @@ const update = function (game, basket, fruits) {
 };
 
 const drawGameState = () => {
-  r.DrawText("GAMEOVER", 200, 400, 100, r.RED);
-  r.DrawText("PRESS R TO RESTART", 240, 550, 40, r.BLACK);
-  r.DrawText("PRESS Q TO QUIT", 270, 600, 40, r.BLACK);
+  r.DrawText("GAMEOVER", 240, 400, 100, r.RED);
+  r.DrawText("PRESS R TO RESTART", 280, 550, 40, r.BLACK);
+  r.DrawText("PRESS Q TO QUIT", 320, 600, 40, r.BLACK);
 }
 
 const draw = (game) => {
-  r.DrawText(`LIFE :${game.lifes}`, 800, 10, 50, r.YELLOW);
-  r.DrawText(`SCORE :${game.score}`, 30, 10, 50, r.YELLOW);
+  r.DrawText(`LIFE : ${game.lifes}`, 800, 15, 50, r.YELLOW);
+  r.DrawText(`SCORE : ${game.score}`, 20, 15, 50, r.YELLOW);
   if (game.isOver) drawGameState()
 };
 
