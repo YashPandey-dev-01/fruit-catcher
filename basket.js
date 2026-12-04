@@ -1,9 +1,7 @@
 const r = require("raylib");
 
 const create = (basketConfig) => {
-  const { x, y, width, height, speed, color } = basketConfig;
-
-  return { x, y, width, height, speed, color }
+  return basketConfig;
 }
 
 const isBasketInsideLeftEdge = (basketX) => {

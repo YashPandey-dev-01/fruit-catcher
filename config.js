@@ -17,6 +17,8 @@ const basket = {
 const fruits = {
   width: 40,
   height: 40,
+  speed: 5,
+  color: { r: 200, g: 0, b: 255, a: 255 }
 };
 
 module.exports = {
