@@ -45,7 +45,7 @@ const update = function (game, basket, fruits, catchSound) {
 };
 
 const drawGameState = () => {
-  r.DrawText("GAMEOVER", 240, 400, 100, r.RED);
+  r.DrawText("GAME OVER", 240, 400, 100, r.RED);
   r.DrawText("PRESS R TO RESTART", 280, 550, 40, r.BLACK);
   r.DrawText("PRESS Q TO QUIT", 320, 600, 40, r.BLACK);
 }
