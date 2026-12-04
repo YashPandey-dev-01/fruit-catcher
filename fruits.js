@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const append = (fruits, fruitsConfig) => {
+const append = (fruits, fruitsConfig, textures) => {
   const { width } = fruitsConfig;
   const screenWidth = r.GetScreenWidth();
   const fruitsFreq = r.GetRandomValue(1, 3);
@@ -12,35 +12,45 @@ const append = (fruits, fruitsConfig) => {
     const yOffset = r.GetRandomValue(400, 100);
     const y = yOfPrevFruit - yOffset;
 
-    fruits.push({ x, y, ...fruitsConfig });
+    const textureIndex = r.GetRandomValue(0, textures.length - 1);
+    const texture = textures[textureIndex];
+
+    fruits.push({ x, y, ...fruitsConfig, texture });
   }
 
   return fruits;
 }
 
-const create = (fruitsConfig) => {
+const create = (fruitsConfig, textures) => {
   const { width } = fruitsConfig;
   const screenWidth = r.GetScreenWidth();
 
   const x = r.GetRandomValue(0, screenWidth - width);
   const y = r.GetRandomValue(-10, -50);
 
-  return [{ ...fruitsConfig, x, y }];
+  const textureIndex = r.GetRandomValue(0, textures.length - 1);
+  const texture = textures[textureIndex];
+
+  return [{ ...fruitsConfig, x, y, texture }];
 }
 
 const draw = (fruits) => {
   for (const fruit of fruits) {
-    r.DrawRectangle(fruit.x, fruit.y, fruit.width, fruit.height, fruit.color);
+    const source = { x: 0, y: 0, width: fruit.texture.width, height: fruit.texture.height };
+    const destination = { x: fruit.x, y: fruit.y, width: fruit.width, height: fruit.height };
+    const origin = { x: 0, y: 0 };
+
+    r.DrawTexturePro(fruit.texture, source, destination, origin, 0, r.WHITE);
   }
 }
 
-const update = (fruits, fruitsConfig) => {
+const update = (fruits, fruitsConfig, textures) => {
   for (const fruit of fruits) {
     fruit.y += fruit.speed;
   }
 
   if (fruits.at(-1).y >= 0) {
-    fruits = append(fruits, fruitsConfig);
+    fruits = append(fruits, fruitsConfig, textures);
   }
 
   return fruits;
